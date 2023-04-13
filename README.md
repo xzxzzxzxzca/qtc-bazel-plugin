@@ -12,16 +12,20 @@ This plugin adds Bazel project management support to QtCreator.
 - Advanced selection of build targets: individual targets, entire packages, or packages recursively;
 - Running executables;
 
+## Missing (planned) features
+
+- Debugging (in progress);
+- Bazel files syntax highlighting and edit support;
+- Building targets from the context menu of the Project Explorer view;
+- Target search via the IDE's "Locator".
+
 ## How to build the plugin
 
 ### Dependencies
 
-- Install Conan package manager
-- Fetch third-party submodules running the prepared script as shown below:
-
-```sh
-./update_submodules.sh
-```
+- Install Qt Creator together with its "Plugin Development" package (you can use Maintenance Tool app for that)
+- Install Conan package manager: `pip3 install --user 'conan<2'`
+- Fetch third-party submodules running the prepared script: `./update_submodules.sh`
 
 ### Configure and start the build
 Create a build directory, enter it, then run
@@ -43,7 +47,8 @@ When setting up a build in QtCreator you can use this to let the IDE put actual 
 
 - Make sure to run `conan install` before running CMake; otherwise it will miss packages!
 - Make sure to use PRECISELY THE SAME version of Qt as the one Qt Creator was built against (see its
-  "About" dialog). Otherwise you may get configuration errors from CMake.
+  "About" dialog). Otherwise you may get configuration errors from CMake. Also, the IDE will refuse
+  to load a plugin built with an "incompatible" version of Qt.
 - Make sure QtCreator's build kit has Qt SDK properly set up.
 - Export `QT_LOGGING_RULES=qtc.extensionsystem\*=true` before running QtCreator to test the plugin 
   to see extra logs from the plugin manager.
