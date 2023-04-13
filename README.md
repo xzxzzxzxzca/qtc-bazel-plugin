@@ -88,7 +88,9 @@ and chose where you want to install the plugin.
 2. Select the "Open file or project" item
 3. Navigate the open dialog to the project
 4. Select the WORKSPACE file and click Open
-5. Back in the IDE window select build kits and compile modes and click "Configure Project"
+5. Back in the IDE window select just the "Bazel Build Kit" and click "Configure Project".
+Note, that only this build kit will provide the necessary build and run steps suitable to build,
+run, and debug targets of a Bazel-based project.
 Once your project completes parsing you should see it appear in the project explorer. Bazel files 
 and directories containing packages should be marked with the Bazel logo. Packages should contain 
 buildable targets, with the later listing its source files.

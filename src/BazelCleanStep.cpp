@@ -1,8 +1,10 @@
 #include "BazelCleanStep.h"
 
+// IDE
 #include <projectexplorer/projectexplorerconstants.h>
 
 // Own
+#include "BazelTargetDeviceFactory.h"
 #include "plugin_constants.h"
 
 
@@ -13,6 +15,7 @@ const char BazelCleanStep::STEP_ID[] = "BazelProjectManager.CleanStep";
 BazelCleanStepFactory::BazelCleanStepFactory() {
   registerStep<BazelCleanStep>(BazelCleanStep::STEP_ID);
   setDisplayName(BazelCleanStep::tr("Bazel Clean"));
+  setSupportedDeviceTypes({BazelTargetDeviceFactory::DEV_TYPE_ID});
   setSupportedProjectType(Constants::Project::ID);
   setSupportedStepList(ProjectExplorer::Constants::BUILDSTEPS_CLEAN);
 }

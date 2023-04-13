@@ -23,7 +23,7 @@ BazelBuildSystem::BazelBuildSystem(ProjectExplorer::BuildConfiguration* buildCon
 }
 
 void BazelBuildSystem::construct() {
-  assert(bazelProject());
+  QTC_CHECK(bazelProject());
 
   // Watch full project parse outcome.
   connect(

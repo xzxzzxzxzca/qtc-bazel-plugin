@@ -16,8 +16,11 @@
 #include "BazelBuildConfiguration.h"
 #include "BazelBuildStep.h"
 #include "BazelCleanStep.h"
+#include "BazelRunWorkerFactory.h"
+#include "BazelDebugWorkerFactory.h"
 #include "BazelProject.h"
 #include "BazelRunConfiguration.h"
+#include "BazelTargetDeviceFactory.h"
 #include "logging.h"
 
 
@@ -31,23 +34,28 @@ struct PluginGuts
   BazelCleanStepFactory cleanStepFactory;
   BazelBuildConfigurationFactory buildConfigFactory;
 
-  // These 2 enable running the build targets.
+  // This exists basically just to fend of annoying built-in run/debug support mechanisms.
+  BazelTargetDeviceFactory deviceFactory;
+
+  // When launching a build target, the IDE works like this:
+  //   ProjectExplorerPluginPrivate::executeRunConfiguration()
+  //   RunControl::copyDataFromRunConfiguration()
+  //   RunConfiguration::runnable()
+  //
+  // Here RunConfiguration uses its "command line getter" member, which can be overridden.
+  // RunControl then invokes RunWorker::start
+  // RunWorker has access to its RunControl and can fetch run mode and command line from it. It is
+  // then responsible for carrying out the actual launching activities, like creating processes, or
+  // sending commands to an external device/emulator.
+
+  // Used for configuring the run/debug parameters.
   BazelRunConfigurationFactory runConfigurationFactory;
-#if (IDE_VERSION_MAJOR < 10)
-  ProjectExplorer::RunWorkerFactory runWorkerFactory{
-      ProjectExplorer::RunWorkerFactory::make<ProjectExplorer::SimpleTargetRunner>(),
-      {ProjectExplorer::Constants::NORMAL_RUN_MODE},
-      {
-        runConfigurationFactory.runConfigurationId(),
-      }
-  };
-#else  // IDE_VERSION_MAJOR >= 10
-  ProjectExplorer::SimpleTargetRunnerFactory runWorkerFactory{
-    {
-      runConfigurationFactory.runConfigurationId(),
-    }
-  };
-#endif
+
+  // Running support.
+  BazelRunWorkerFactory runWorkerFactory;
+
+  // Debugging support.
+  BazelDebugWorkerFactory debugWorkerFactory;
 };
 
 

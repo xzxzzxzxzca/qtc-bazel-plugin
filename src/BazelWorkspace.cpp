@@ -78,7 +78,7 @@ ProjectExplorer::RawProjectPart createProjectPart(
     locationComponents.at(0),
     locationComponents.size() > 1 ? locationComponents.at(1).toInt() : -1,
     locationComponents.size() > 2 ? locationComponents.at(2).toInt() : -1
-    );
+  );
   part.buildSystemTarget = QString::fromStdString(bazelRule.name());
   part.displayName = QString::fromUtf8(maybeParsedName->targetNameBA());
   part.buildTargetType = attrRefs.is_executable

@@ -9,8 +9,8 @@ add_qtc_library(
   EXCLUDE_FROM_INSTALL
 
   SOURCES
-  bazel_helpers.cpp
-  bazel_helpers.h
+    bazel_helpers.cpp
+    bazel_helpers.h
 )
 target_include_directories(
   bazel_helpers
@@ -22,8 +22,8 @@ target_link_libraries(
   bazel_helpers
 
   PUBLIC
-  bazel_api
-  ${QtX}::Core
+    bazel_api
+    ${QtX}::Core
 )
 
 
@@ -48,9 +48,9 @@ add_qtc_library(
   EXCLUDE_FROM_INSTALL
 
   SOURCES
-  logging.h
-  logging.cpp
-  plugin_constants.h
+    logging.h
+    logging.cpp
+    plugin_constants.h
 )
 target_link_libraries(
   common
@@ -71,17 +71,17 @@ add_qtc_library(
   EXCLUDE_FROM_INSTALL
 
   SOURCES
-  BazelProject.cpp
-  BazelProject.h
+    BazelProject.cpp
+    BazelProject.h
 
-  BazelBuildSystem.cpp
-  BazelBuildSystem.h
+    BazelBuildSystem.cpp
+    BazelBuildSystem.h
 
-  BazelProjectImporter.cpp
-  BazelProjectImporter.h
+    BazelProjectImporter.cpp
+    BazelProjectImporter.h
 
-  BazelWorkspace.cpp
-  BazelWorkspace.h
+    BazelWorkspace.cpp
+    BazelWorkspace.h
 )
 set_target_properties(
   project
@@ -93,14 +93,14 @@ target_link_libraries(
   project
 
   PRIVATE
-  bazel_helpers
+    bazel_helpers
 
   PUBLIC
-  common
-  QtCreator::Core
-  QtCreator::CppEditor
-  QtCreator::ProjectExplorer
-  QtCreator::QtSupport
+    common
+    QtCreator::Core
+    QtCreator::CppEditor
+    QtCreator::ProjectExplorer
+    QtCreator::QtSupport
 )
 target_include_directories(project INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -113,21 +113,24 @@ add_qtc_library(
   EXCLUDE_FROM_INSTALL
 
   SOURCES
-  BazelBuildConfiguration.cpp
-  BazelBuildConfiguration.h
+    BazelTargetDeviceFactory.cpp
+    BazelTargetDeviceFactory.h
 
-  BazelBuildStep.cpp
-  BazelBuildStep.h
+    BazelBuildConfiguration.cpp
+    BazelBuildConfiguration.h
 
-  BazelBuildStepConfigWidget.cpp
-  BazelBuildStepConfigWidget.h
-  BazelBuildStepConfigWidget.ui
+    BazelBuildStep.cpp
+    BazelBuildStep.h
 
-  BazelBuildTargetsModel.cpp
-  BazelBuildTargetsModel.h
+    BazelBuildStepConfigWidget.cpp
+    BazelBuildStepConfigWidget.h
+    BazelBuildStepConfigWidget.ui
 
-  BazelCleanStep.cpp
-  BazelCleanStep.h
+    BazelBuildTargetsModel.cpp
+    BazelBuildTargetsModel.h
+
+    BazelCleanStep.cpp
+    BazelCleanStep.h
 )
 set_target_properties(
   building
@@ -148,7 +151,7 @@ target_link_libraries(
 target_include_directories(building INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 
-# Library supporting running executable Bazel artefacts.
+# Library supporting running and debugging executable build artefacts.
 add_qtc_library(
   running
 
@@ -156,8 +159,14 @@ add_qtc_library(
   EXCLUDE_FROM_INSTALL
 
   SOURCES
-  BazelRunConfiguration.cpp
-  BazelRunConfiguration.h
+    BazelDebugWorkerFactory.cpp
+    BazelDebugWorkerFactory.h
+    BazelRunConfiguration.cpp
+    BazelRunConfiguration.h
+    BazelRunWorkerFactory.cpp
+    BazelRunWorkerFactory.h
+    BazelTargetRunner.cpp
+    BazelTargetRunner.h
 )
 target_link_libraries(
   running
@@ -166,31 +175,34 @@ target_link_libraries(
     building
   PUBLIC
     QtCreator::Core
+    QtCreator::Debugger
     QtCreator::ProjectExplorer
 )
 target_include_directories(running INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 
 # The plugin binary. This is the entry point for the IDE.
+# TODO: Create a symbolic link to the plugin's output directory to have a cross-platform launch cmd line.
 add_qtc_plugin(
   bazel_pm
 
   PLUGIN_NAME BazelProjectManager
 
   PLUGIN_DEPENDS
-  # Qt Creator plugins that this plugin depends on.
-  # This list shall be written into the JSON manifest in place of $$dependencyList.
-  QtCreator::Core
-  QtCreator::CppEditor
-  QtCreator::ProjectExplorer
+    # Qt Creator plugins that this plugin depends on.
+    # This list shall be written into the JSON manifest in place of $$dependencyList.
+    QtCreator::Core
+    QtCreator::CppEditor
+    QtCreator::Debugger
+    QtCreator::ProjectExplorer
 
   DEPENDS  # Libraries that this binary depends on.
 
   SOURCES
-  BazelProjectManager.json.in
-  resources.qrc
-  BazelPlugin.cpp
-  BazelPlugin.h
+    BazelProjectManager.json.in
+    resources.qrc
+    BazelPlugin.cpp
+    BazelPlugin.h
 )
 target_link_libraries(
   bazel_pm

@@ -2,11 +2,12 @@
 
 #include <projectexplorer/buildinfo.h>
 #include <projectexplorer/kit.h>
+#include <projectexplorer/projectexplorerconstants.h>
 #include <utils/qtcassert.h>
 
 #include "BazelBuildStep.h"
 #include "BazelCleanStep.h"
-#include "logging.h"
+#include "BazelTargetDeviceFactory.h"
 #include "plugin_constants.h"
 
 
@@ -90,6 +91,9 @@ BazelBuildConfigurationFactory::BazelBuildConfigurationFactory()
   registerBuildConfiguration<BazelBuildConfiguration>(BUILD_CONFIG_ID);
   setSupportedProjectType(Constants::Project::ID);
   setSupportedProjectMimeTypeName(Constants::Project::MIMETYPE);
+  // Unfortunately, the IDE will still offer Kits which are "device-incompatible" with a project's
+  // build system - i.e. those unable to offer any build/run steps.
+  addSupportedTargetDeviceType(BazelTargetDeviceFactory::DEV_TYPE_ID);
   setBuildGenerator(
     [this](const ProjectExplorer::Kit* kit, const Utils::FilePath& projectPath, bool forSetup) {
       return this->generateBuild(kit, projectPath, forSetup);

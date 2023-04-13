@@ -141,6 +141,9 @@ blaze_query::QueryResult bazelQuery(const QString& workspaceDir, const QString& 
   bazelProc.waitForFinished();
 
   // TODO: Use some streaming instead of storing the entire output in memory.
+  // This would likely involve the following:
+  // 1. Connect to signal QProcess::readyReadStandardOutput().
+  // 2. In the handler call `blaze_query::QueryResult::MergePartialFromCodedStream` on the buffer.
   const auto& bazelOutput = bazelProc.readAllStandardOutput();
   blaze_query::QueryResult queryResult;
   if (!queryResult.ParseFromArray(bazelOutput.data(), bazelOutput.size())) {

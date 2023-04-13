@@ -9,12 +9,14 @@
 #include <projectexplorer/target.h>
 #include <utils/commandline.h>
 #include <utils/filepath.h>
+#include <utils/qtcassert.h>
 
 // Own:
 #include "BazelWorkspace.h"
 #include "BazelProject.h"
 #include "BazelBuildConfiguration.h"
 #include "BazelBuildStepConfigWidget.h"
+#include "BazelTargetDeviceFactory.h"
 #include "plugin_constants.h"
 
 namespace
@@ -30,6 +32,7 @@ namespace BazelProjectManager::Internal
 BazelBuildStepFactory::BazelBuildStepFactory() {
   registerStep<BazelBuildStep>(BazelBuildStep::STEP_ID);
   setDisplayName(BazelBuildStep::tr("Bazel Build"));
+  setSupportedDeviceTypes({BazelTargetDeviceFactory::DEV_TYPE_ID});
   setSupportedProjectType(Constants::Project::ID);
   setSupportedStepList(ProjectExplorer::Constants::BUILDSTEPS_BUILD);
 }
@@ -78,7 +81,7 @@ QVariantMap BazelBuildStep::toMap() const
 QWidget* BazelBuildStep::createConfigWidget()
 {
   const auto* bazelProject = static_cast<BazelProject*>(target()->project());
-  assert(bazelProject);
+  QTC_CHECK(bazelProject);
 
   auto widget = std::make_unique<BazelBuildStepConfigWidget>();
   // At some moments `bazelProject->workspace()` may be null but that's OK.
