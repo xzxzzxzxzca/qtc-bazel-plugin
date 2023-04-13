@@ -4,7 +4,7 @@ set -e
 set -u
 set -o pipefail
 
-SCRIPT=$(realpath -s "$0")
+SCRIPT="$0"
 SCRIPT_DIR=$(dirname "$SCRIPT")
 
 cd "$SCRIPT_DIR"
@@ -16,9 +16,12 @@ cd "$SCRIPT_DIR"
 function setup_sparse_submodule() {
   sm_path="$1"
 
+  git submodule init -- "${sm_path}"
   git -C "$sm_path" config core.sparseCheckout true
-  cp "${sm_path}_sparse-checkout.txt" ".git/modules/${sm_path}/info/sparse-checkout"
-  git submodule update --force --checkout "${sm_path}"
+  mod_info_dir=".git/modules/${sm_path}/info"
+  mkdir -p "${mod_info_dir}"
+  cp "${sm_path}_sparse-checkout.txt" "${mod_info_dir}/sparse-checkout"
+  git submodule update --force --checkout --depth 1 -- "${sm_path}"
 }
 
-setup_sparse_submodule "3rd_party/bazel"
+setup_sparse_submodule "src/3rd_party/bazel"
