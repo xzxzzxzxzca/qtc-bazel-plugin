@@ -83,6 +83,14 @@ Utils::CommandLine BazelTargetRunner::commandLine() const {
 
   // We delegate launching the target to Bazel. This is required because it needs to set up
   // "run-files" and stuff.
+  //
+  // To test manually:
+  // bazel run '//main:hello-world' -c dbg --run_under "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Resources/debugserver localhost:3333"
+  //
+  // Then from another terminal stard `lldb` and in its shell do:
+  // process connect connect://localhost:3333
+  // breakpoint set -f main/hello-world.cc -l 12
+  // c
   Utils::CommandLine bazelLaunchCmdLine{"bazel", "run", Utils::CommandLine::Raw};
 
   const auto* const buildConf =
